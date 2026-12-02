@@ -37,6 +37,12 @@
         --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       }
       * { box-sizing: border-box; }
+      /* Component classes below set display (flex / inline-flex), which as
+         author styles override the UA's [hidden] rule — so without this,
+         elements toggled via the hidden property (boot warning, WETH
+         warning, modal buttons) render even while "hidden", e.g. as an
+         empty yellow box. Restore hidden semantics globally. */
+      [hidden] { display: none !important; }
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
